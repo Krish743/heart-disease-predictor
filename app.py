@@ -14,13 +14,15 @@ sex = st.radio("Sex", ['M', 'F'], horizontal=True)
 chest_pain = st.radio("Chest Pain Type", ['ATA', 'NAP', 'TA', 'ASY'], horizontal = True)
 resting_bp = st.number_input("Resting Blood Pressure", 80,200,120)
 cholesterol = st.number_input("Cholesterol", 100, 600, 200)
-fasting_bs = st.radio("Fasting Blood Sugar > 120 mg/dl", ['0', '1'], horizontal=True)
+fasting_bs = st.radio("Fasting Blood Sugar > 120 mg/dl", ['No', 'Yes'], horizontal=True)
 resting_ecg = st.radio("Resting ECG", ['Normal', 'ST', 'LVH'])
 max_hr = st.number_input("Max Heart Rate", 60, 220, 150)
-exercise_angina = st.radio("Exercise-induced Angina", ['Y', 'N'], horizontal=True)
+exercise_angina = st.radio("Exercise-induced Angina", ['No', 'Yes'], horizontal=True)
 oldpeak = st.slider("Oldpeak (ST Depression)", 0.0, 6.0, 1.0)
 st_slope = st.radio("ST Slope", ['Up', 'Flat', 'Down'])
 
+fasting_bs = 1 if fasting_bs == "Yes" else 0
+exercise_angina = "Y" if exercise_angina == "Yes" else "N"
 
 
 if st.button("Predict"):
